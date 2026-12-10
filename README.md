@@ -18,20 +18,13 @@ This script requires the following packages installed on your system:
 
 ## Installation
 
-1. Make sure the script has execute permissions:
+Install all three scripts to `~/.local/bin` with:
 
 ```bash
-chmod +x ricer
+curl -fsSL https://raw.githubusercontent.com/ezequielgk/Ricer/main/install.sh | bash
 ```
 
-2. Move the script to your local binaries folder:
-
-```bash
-mkdir -p ~/.local/bin
-mv ricer ~/.local/bin/ricer
-```
-
-3. Make sure `~/.local/bin` is in your `$PATH`. If it isn't, add this to your shell configuration (e.g. `config.fish` or `.bashrc`):
+Make sure `~/.local/bin` is in your `$PATH`. If it isn't, add it to your shell configuration (e.g. `config.fish` or `.bashrc`):
 
 ```bash
 fish_add_path ~/.local/bin
@@ -77,13 +70,6 @@ Generates complete [Noctalia](https://github.com/LierB/noctalia) palettes (Mater
 * **chafa**: image previews in the terminal (sixel)
 * **ffmpeg**: JPEG fallbacks and image decoding
 * **jq** and **python3**: palette generation and validation
-
-### Installation
-
-```bash
-cp noctalia-ricer wallpaper-to-noctalia ~/.local/bin/
-chmod +x ~/.local/bin/noctalia-ricer ~/.local/bin/wallpaper-to-noctalia
-```
 
 ### Usage
 
