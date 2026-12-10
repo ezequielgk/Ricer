@@ -4,11 +4,16 @@ set -euo pipefail
 REPO_RAW_URL="https://raw.githubusercontent.com/ezequielgk/Ricer/main"
 SCRIPTS=("ricer" "noctalia-ricer" "wallpaper-to-noctalia")
 INSTALL_DIR="${HOME}/.local/bin"
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_PATH="${BASH_SOURCE[0]:-}"
+SCRIPT_DIR=""
+if [[ -n "$SCRIPT_PATH" ]]; then
+    SCRIPT_DIR="$(cd -- "$(dirname -- "$SCRIPT_PATH")" && pwd)"
+fi
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-if [[ -f "${SCRIPT_DIR}/ricer" &&
+if [[ -n "$SCRIPT_DIR" &&
+      -f "${SCRIPT_DIR}/ricer" &&
       -f "${SCRIPT_DIR}/noctalia-ricer" &&
       -f "${SCRIPT_DIR}/wallpaper-to-noctalia" ]]; then
     for script in "${SCRIPTS[@]}"; do
